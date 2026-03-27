@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Planif - Détail Service</title>
+
+<link rel="stylesheet" href="../style/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script defer src="../style/app.js"></script>
+
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <img src="../images/id-logo.png">
+    </div>
+
+    <ul>
+        <li onclick="location.href='index.html'">📊 Dashboard</li>
+        <li onclick="location.href='services.html'">📦 Services</li>
+        <li onclick="location.href='employees.html'">👥 Employés</li>
+        <li onclick="location.href='presence.html'">📅 Présence</li>
+    </ul>
+</div>
+
+<div class="main">
+
+<h1 id="serviceTitle">📦 Détail Service</h1>
+
+<!-- ACTIONS -->
+<div class="top-actions">
+    
+    <input type="date" id="filterDate">
+
+    <button onclick="filterByDate()">🔍 Filtrer</button>
+
+    <button onclick="prevWeek()">⬅️ Semaine</button>
+    <button onclick="nextWeek()">Semaine ➡️</button>
+
+    <button onclick="window.location.href='employees.html'">➕ Ajouter un employé</button>
+
+    <button onclick="exportExcel()">📤 Export Excel</button>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-container">
+
+<table id="serviceTable"> 
+
+<thead>
+<tr>
+    <th>Nom</th>
+    <th>Fonction</th>
+    <th>Horaire</th>
+    <th>Profil</th>
+    <th>Contrat</th>
+    <th>Agence</th>
+    <th>%</th>
+
+    <th id="lun"></th>
+    <th id="mar"></th>
+    <th id="mer"></th>
+    <th id="jeu"></th>
+    <th id="ven"></th>
+    <th id="sam"></th>
+    <th id="dim"></th>
+
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- TEMPLATES JS (important pour addRow) -->
+<script>
+
+function createStatutSelect() {
+    return `
+    <select onchange="saveCell(this)">
+        <option value="">--</option>
+        <option value="OK">OK</option>
+        <option value="AM">AM</option>
+        <option value="AT">AT</option>
+        <option value="CP">CP</option>
+        <option value="AI">AI</option>
+        <option value="AC">AC</option>
+        <option value="FOR">FOR</option>
+        <option value="Férié">Férié</option>
+        <option value="NB">NB</option>
+        <option value="FM">FM</option>
+    </select>
+    `;
+}
+
+function createContratSelect() {
+    return `
+    <select onchange="saveCell(this)">
+        <option value="">--</option>
+        <option>CDI</option>
+        <option>CDD</option>
+        <option>INT</option>
+        <option>Stage</option>
+        <option>Alternance</option>
+    </select>
+    `;
+}
+
+function createAgenceSelect() {
+    return `
+    <select onchange="saveCell(this)">
+        <option value="">--</option>
+        <option>LEADER</option>
+        <option>ADEQUAT</option>
+    </select>
+    `;
+}
+
+</script>
+
+</body>
+</html>

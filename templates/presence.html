@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Planif - Présence</title>
+
+<link rel="stylesheet" href="../style/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <img src="../images/id-logo.png">
+    </div>
+
+    <ul>
+        <li onclick="location.href='index.html'">📊 Dashboard</li>
+        <li onclick="location.href='services.html'">📦 Services</li>
+        <li onclick="location.href='employees.html'">👥 Employés</li>
+        <li class="active">📅 Présence</li>
+    </ul>
+</div>
+
+<div class="main">
+
+<h1>📅 Suivi de présence</h1>
+
+<div class="top-actions">
+
+    <input type="date" id="presenceDate">
+
+    <select id="serviceFilter">
+        <option value="">Tous services</option>
+    </select>
+
+
+</div>
+
+<div class="table-container">
+
+
+<table id="presenceTable">
+
+<thead>
+<tr>
+    <th>Nom</th>
+    <th>Service</th>
+    <th>Fonction</th>
+    <th>Statut</th>
+</tr>
+</thead>
+
+<tbody id="presenceBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="../style/app.js"></script>
+
+</body>
+</html>

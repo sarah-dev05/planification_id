@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Planif - Dashboard</title>
+
+<link rel="stylesheet" href="../style/style.css">
+
+<!-- LIBRAIRIES -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- TON SCRIPT GLOBAL -->
+<script defer src="../style/app.js"></script>
+
+<script>
+function loadDashboard() {
+
+    // 📦 SERVICES
+    fetch("/Planif/php/get_service.php")
+    .then(res => res.json())
+    .then(services => {
+        document.getElementById("totalServices").innerText = services.length || 0;
+    })
+    .catch(err => console.error("Erreur services:", err));
+
+    // 👥 EMPLOYÉS
+    fetch("/Planif/php/get_employees.php")
+    .then(res => res.json())
+    .then(emp => {
+        document.getElementById("totalEmployees").innerText = emp.length || 0;
+    })
+    .catch(err => console.error("Erreur employés:", err));
+
+    // 📅 PRÉSENCE DU JOUR
+    const today = new Date().toISOString().split("T")[0];
+
+    fetch(`/Planif/php/get_presence.php?date=${today}`)
+    .then(res => res.text()) // 🔥 IMPORTANT pour debug
+    .then(text => {
+
+        console.log("REPONSE PHP =", text);
+
+        let pres;
+
+        try {
+            pres = JSON.parse(text);
+        } catch(e) {
+            console.error("❌ JSON invalide !");
+            document.getElementById("totalPresent").innerText = "0";
+            document.getElementById("totalAbsent").innerText = "0";
+            return;
+        }
+
+        // 🔥 sécurité : vérifier que c'est bien un tableau
+        if (!Array.isArray(pres)) {
+            console.error("❌ PAS UN TABLEAU :", pres);
+            document.getElementById("totalPresent").innerText = "0";
+            document.getElementById("totalAbsent").innerText = "0";
+            return;
+        }
+
+        const present = pres.filter(p => p.statut === "OK").length;
+
+        const absent = pres.filter(p => 
+            p.statut && p.statut !== "OK"
+        ).length;
+
+        document.getElementById("totalPresent").innerText = present;
+        document.getElementById("totalAbsent").innerText = absent;
+    })
+    .catch(err => {
+        console.error("Erreur présence:", err);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", loadDashboard);
+</script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <img src="../images/id-logo.png">
+    </div>
+
+    <ul>
+        <li class="active">📊 Dashboard</li>
+        <li onclick="location.href='services.html'">📦 Services</li>
+        <li onclick="location.href='employees.html'">👥 Employés</li>
+        <li onclick="location.href='presence.html'">📅 Présence</li>
+    </ul>
+
+</div>
+
+<!-- CONTENU PRINCIPAL -->
+<div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <h1>📊 Tableau de bord</h1>
+        <input type="text" placeholder="🔍 Rechercher..." oninput="globalSearch(this.value)">
+    </div>
+
+    <!-- BIENVENUE -->
+    <div class="welcome">
+        <h2>Bienvenue dans l'outil de planification</h2>
+        <p>Gestion des services, employés et présence</p>
+    </div>
+
+    <!-- CARTES -->
+    <div class="cards">
+
+        <div class="card">
+            📦 Services
+            <br>
+            <strong id="totalServices">0</strong>
+        </div>
+
+        <div class="card">
+            👥 Employés
+            <br>
+            <strong id="totalEmployees">0</strong>
+        </div>
+
+        <div class="card">
+            🟢 Présents
+            <br>
+            <strong id="totalPresent">0</strong>
+        </div>
+
+        <div class="card">
+            🔴 Absents
+            <br>
+            <strong id="totalAbsent">0</strong>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
